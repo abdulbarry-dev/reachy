@@ -7,7 +7,6 @@
        1.25rem (20px) — .hero-dispatcher-card
        1.00rem (16px) — .hero-floating-banner, .hero-trust-strip
        0.75rem (12px) — .hero-terminal, .hero-stat-cell, buttons, icon box
-       0.375rem (6px) — .hero-trust-pill
        9999px (Pill)  — .hero-badge, .hero-dispatcher-badge
    - Motion (DESIGN.md §6):
        160ms–200ms cubic-bezier(0.16, 1, 0.3, 1) on explicit properties only.
@@ -731,17 +730,6 @@
 }
 .hero-trust-icon-cron {
   color: #059669;
-}
-
-.hero-trust-pill {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #059669;
-  background-color: #ecfdf5;
-  border: 1px solid rgba(58, 179, 151, 0.25);
-  border-radius: 0.375rem; /* 6px Small token */
-  padding: 0.1rem 0.45rem;
 }
 
 /* ── View Transitions & Reduced Motion (DESIGN.md §6) ── */

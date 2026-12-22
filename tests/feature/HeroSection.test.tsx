@@ -97,8 +97,8 @@ describe('HeroSection', () => {
   it('renders the dispatcher mockup with its live log and semantic surfaces', async () => {
     const { container } = renderHero()
     await expectVisibleSoon(() => screen.getByText(/campaign dispatcher/i))
-    expect(screen.getByText(/live dispatch status/i)).toBeInTheDocument()
-    expect(screen.getByText('Active')).toBeInTheDocument()
+    expect(screen.getByText(/example dispatch/i)).toBeInTheDocument()
+    expect(screen.getByText('Example data')).toBeInTheDocument()
     expect(screen.getByText('Sent')).toBeInTheDocument()
     expect(screen.getByText('Replies')).toBeInTheDocument()
     expect(screen.getByText('Inbox Pl.')).toBeInTheDocument()
@@ -137,14 +137,14 @@ describe('HeroSection', () => {
 
   it('offers the primary signup action', async () => {
     renderHero()
-    await expectVisibleSoon(() => screen.getByRole('button', { name: /start free campaign/i }))
+    await expectVisibleSoon(() => screen.getByRole('button', { name: /get started/i }))
   })
 
   it('navigates to signup when the primary action is used', async () => {
     const user = userEvent.setup()
     renderHero()
-    await expectVisibleSoon(() => screen.getByRole('button', { name: /start free campaign/i }))
-    await user.click(screen.getByRole('button', { name: /start free campaign/i }))
+    await expectVisibleSoon(() => screen.getByRole('button', { name: /get started/i }))
+    await user.click(screen.getByRole('button', { name: /get started/i }))
     expect(screen.getByText('signup-page')).toBeInTheDocument()
   })
 
@@ -163,11 +163,11 @@ describe('HeroSection', () => {
 
   it('renders the integrated bottom console trust strip', async () => {
     renderHero()
-    await expectVisibleSoon(() => screen.getByText(/secured with:/i))
-    expect(screen.getByText(/gmail integration/i)).toBeInTheDocument()
-    expect(screen.getAllByText(/supabase vault/i).length).toBeGreaterThanOrEqual(1)
-    expect(screen.getByText(/deno edge runtime/i)).toBeInTheDocument()
-    expect(screen.getByText(/scheduling/i)).toBeInTheDocument()
+    await expectVisibleSoon(() => screen.getByText(/safe by default:/i))
+    expect(screen.getByText(/sends from your own gmail/i)).toBeInTheDocument()
+    expect(screen.getByText(/passwords stored encrypted/i)).toBeInTheDocument()
+    expect(screen.getByText(/60 seconds between emails/i)).toBeInTheDocument()
+    expect(screen.getByText(/90 emails a day at most/i)).toBeInTheDocument()
   })
 
   it('shows content immediately when reduced motion is requested', async () => {
@@ -175,6 +175,6 @@ describe('HeroSection', () => {
     renderHero()
     // No entrance runs, so visibility must be instant — no settling wait.
     expect(screen.getByRole('heading', { level: 1 })).toBeVisible()
-    expect(screen.getByRole('button', { name: /start free campaign/i })).toBeVisible()
+    expect(screen.getByRole('button', { name: /get started/i })).toBeVisible()
   })
 })

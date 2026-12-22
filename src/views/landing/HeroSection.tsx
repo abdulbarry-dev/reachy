@@ -30,14 +30,13 @@ const HERO_STEPS = [
 interface TrustSignal {
   icon: string
   label: string
-  code: string | null
 }
 
 const TRUST_SIGNALS: readonly TrustSignal[] = [
-  { icon: 'bi-google hero-trust-icon-gmail', label: 'Gmail Integration', code: null },
-  { icon: 'bi-shield-lock-fill hero-trust-icon-vault', label: 'Supabase Vault', code: null },
-  { icon: 'bi-cpu-fill hero-trust-icon-deno', label: 'Deno Edge Runtime', code: null },
-  { icon: 'bi-clock-history hero-trust-icon-cron', label: 'Scheduling', code: 'pg_cron' },
+  { icon: 'bi-google hero-trust-icon-gmail', label: 'Sends from your own Gmail' },
+  { icon: 'bi-shield-lock-fill hero-trust-icon-vault', label: 'Passwords stored encrypted' },
+  { icon: 'bi-clock-history hero-trust-icon-cron', label: '60 seconds between emails' },
+  { icon: 'bi-speedometer2 hero-trust-icon-deno', label: '90 emails a day at most' },
 ]
 
 /**
@@ -434,7 +433,7 @@ export function HeroSection() {
                 </p>
                 <div className="hero-actions d-flex flex-wrap justify-content-center justify-content-lg-start align-items-center gap-3">
                   <Button className="btn-lp-primary btn-hero-primary" onClick={handlePrimaryAction}>
-                    Start Free Campaign
+                    Get Started
                   </Button>
                   <a href="#playground" className="btn-lp-outline btn-hero-secondary text-decoration-none">
                     Try Personalization Tool
@@ -461,7 +460,7 @@ export function HeroSection() {
                           <span className="hero-dispatcher-dot" aria-hidden="true" />
                           <h6 className="hero-dispatcher-title mb-0">Campaign Dispatcher</h6>
                         </div>
-                        <span className="hero-dispatcher-badge">Active</span>
+                        <span className="hero-dispatcher-badge">Example data</span>
                       </div>
 
                       {/* Animated stat counters — pre-populated in JSX for SSR & instant paint */}
@@ -489,8 +488,8 @@ export function HeroSection() {
                       {/* Live dispatch log — pure GSAP transition + cadence progress rail */}
                       <div className="hero-terminal font-monospace">
                         <div className="hero-terminal-header">
-                          <span>LIVE DISPATCH STATUS</span>
-                          <span className="hero-terminal-pulse" role="status" aria-label="Dispatching active" />
+                          <span>EXAMPLE DISPATCH</span>
+                          <span className="hero-terminal-pulse" role="status" aria-label="Example dispatch running" />
                         </div>
                         <div className="hero-terminal-progress-track" aria-hidden="true">
                           <div ref={terminalProgressRef} className="hero-terminal-progress" />
@@ -534,18 +533,12 @@ export function HeroSection() {
           {/* ── Integrated Bottom Console Trust Strip ── */}
           <div className="hero-console-footer">
             <div className="hero-trust-strip">
-              <span className="hero-trust-label">Secured With:</span>
+              <span className="hero-trust-label">Safe by default:</span>
               <div className="hero-trust-items">
                 {TRUST_SIGNALS.map((item) => (
                   <div key={item.label} className="hero-trust-item">
                     <i className={`bi ${item.icon}`} aria-hidden="true" />
-                    {item.code ? (
-                      <>
-                        <span className="hero-trust-pill">{item.code}</span> {item.label}
-                      </>
-                    ) : (
-                      item.label
-                    )}
+                    {item.label}
                   </div>
                 ))}
               </div>
